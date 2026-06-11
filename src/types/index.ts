@@ -90,6 +90,12 @@ export interface ConsensusDecision {
     priority: number;
   };
   justification: string;
+  recommendedOptionId: string;
+  whyThisOption: string;
+  keyTradeoffs: string[];
+  expectedBusinessImpact: string;
+  mainRisk: string;
+  nextDecisionRequired: string;
 }
 
 // ===== Roadmap =====
@@ -133,4 +139,108 @@ export interface MockResults {
   roadmap: RoadmapPhase[];
   summary: ExecutiveSummary;
   animationMessages: FeedMessage[];
+  strategicAlternatives: StrategicAlternative[];
+  decisionMatrix: DecisionMatrix;
+  tradeoffs: Tradeoff[];
+  businessImpact: BusinessImpact;
+  architectureDetails: Record<string, ArchitectureComponentDetail>;
+  wellArchitected: WellArchitectedScores;
+  futureProjection: FutureProjectionMilestone[];
+  costValueMap: CostValuePoint[];
+  warRoom: WarRoomMessage[];
+}
+
+// ===== Strategic Alternatives =====
+export interface StrategicAlternative {
+  id: string;
+  name: string;
+  description: string;
+  estimatedCost: string;
+  deliveryTime: string;
+  riskLevel: 'Low' | 'Medium' | 'High';
+  complexity: number; // 1-10
+  scalability: number; // 1-10
+  bestFor: string;
+  mainDrawback: string;
+  recommended?: boolean;
+}
+
+// ===== Decision Matrix =====
+export interface DecisionMatrix {
+  criteria: string[];
+  scores: Record<string, number[]>; // alternativeId -> scores per criteria
+  winner: string; // alternativeId
+  reasoning: string;
+}
+
+// ===== Trade-offs =====
+export interface Tradeoff {
+  id: string;
+  title: string;
+  perspective1: { agentId: AgentId; position: string };
+  perspective2: { agentId: AgentId; position: string };
+  resolution: string;
+}
+
+// ===== Business Impact =====
+export interface BusinessImpact {
+  currentPain: string;
+  estimatedCostImpact: string;
+  peopleAffected: string;
+  urgency: 'Low' | 'Medium' | 'High' | 'Critical';
+  riskLevel: 'Low' | 'Medium' | 'High';
+  expectedValue: string;
+  timeSaved: string;
+  costReduction: string;
+  deliveryEffort: string;
+  confidence: number;
+}
+
+// ===== Architecture Component Detail =====
+export interface ArchitectureComponentDetail {
+  name: string;
+  whySelected: string;
+  benefits: string[];
+  risks: string[];
+  alternatives: string[];
+}
+
+// ===== Well-Architected Assessment =====
+export interface WellArchitectedScores {
+  current: PillarScores;
+  target: PillarScores;
+}
+
+export interface PillarScores {
+  operationalExcellence: number;
+  security: number;
+  reliability: number;
+  performance: number;
+  costOptimization: number;
+  sustainability: number;
+}
+
+// ===== Future State Projection =====
+export interface FutureProjectionMilestone {
+  month: number;
+  label: string;
+  automationLevel: number;
+  monthlyCost: string;
+  processingTime: string;
+  riskLevel: 'High' | 'Medium' | 'Low';
+  maturity: string;
+}
+
+// ===== Cost vs Value Map =====
+export interface CostValuePoint {
+  alternativeId: string;
+  cost: number; // 1-10
+  value: number; // 1-10
+}
+
+// ===== Board War Room =====
+export interface WarRoomMessage {
+  agentId: AgentId | 'consensus';
+  text: string;
+  type: 'statement' | 'challenge' | 'resolution';
 }

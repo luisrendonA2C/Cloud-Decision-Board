@@ -1,4 +1,15 @@
 import { type AgentReview, type ConsensusDecision, type RoadmapPhase, type ExecutiveSummary, type FeedMessage, type MockResults, type ChallengeType } from '../types';
+import {
+  logisticsAlternatives, logisticsMatrix, logisticsTradeoffs, logisticsBusinessImpact,
+  financialAlternatives, financialMatrix, financialTradeoffs, financialBusinessImpact,
+  retailAlternatives, retailMatrix, retailTradeoffs, retailBusinessImpact,
+  architectureDetails,
+} from './mockStrategic';
+import {
+  logisticsWellArchitected, logisticsFutureProjection, logisticsCostValueMap, logisticsWarRoom,
+  financialWellArchitected, financialFutureProjection, financialCostValueMap, financialWarRoom,
+  retailWellArchitected, retailFutureProjection, retailCostValueMap, retailWarRoom,
+} from './mockAdvanced';
 
 // ===== LOGISTICS - AUTOMATION SCENARIO =====
 const logisticsReviews: AgentReview[] = [
@@ -56,6 +67,12 @@ const logisticsConsensus: ConsensusDecision = {
   recommendation: 'Implementar una plataforma de procesamiento inteligente de documentos basada en arquitectura serverless AWS, combinando Amazon Bedrock para clasificación con IA, Step Functions para orquestación de workflows, y Textract para extracción de datos estructurados. El enfoque prioriza quick wins de automatización basada en reglas seguidos de capacidades avanzadas de IA generativa.',
   scores: { impact: 9, complexity: 5, risk: 3, priority: 9 },
   justification: 'El board alcanza consenso en que la automatización del procesamiento de tickets y documentos es un caso de uso maduro con ROI demostrado. La arquitectura serverless minimiza riesgo operativo. El AI Specialist y Automation Specialist coinciden en que el 60% del volumen es automatizable con reglas simples (quick win inmediato), mientras Bedrock aporta el 35% restante de clasificación compleja. Security valida que el enfoque cumple GDPR con las medidas propuestas. FinOps confirma ROI positivo en 4 meses con ahorro del 94% en costes operativos.',
+  recommendedOptionId: 'serverless-intelligent',
+  whyThisOption: 'Maximiza automatización (95% del volumen) con complejidad controlada. Quick wins inmediatos con reglas + IA para casos complejos ofrece el mejor balance tiempo-valor.',
+  keyTradeoffs: ['Serverless reduce control pero elimina overhead operacional', 'IA generativa es más cara pero resuelve el 40% que las reglas no pueden', 'MVP rápido con reglas vs. inversión en modelo de IA desde el inicio'],
+  expectedBusinessImpact: 'Reducción del 70% en tiempo de procesamiento, 94% ahorro en costes operativos (€564K/año), eliminación de errores de clasificación manual.',
+  mainRisk: 'Precisión del modelo de IA puede requerir 2-3 iteraciones de tuning antes de alcanzar >95% accuracy.',
+  nextDecisionRequired: 'Seleccionar dataset de entrenamiento y definir taxonomía de clasificación con el equipo operativo.',
 };
 
 const logisticsRoadmap: RoadmapPhase[] = [
@@ -146,6 +163,12 @@ const financialConsensus: ConsensusDecision = {
   recommendation: 'Desplegar un asistente IA interno basado en Amazon Bedrock con arquitectura RAG, anclado a documentación oficial aprobada, con guardrails de seguridad estrictos y auditoría completa de interacciones. El enfoque prioriza seguridad y compliance sobre velocidad de implementación, con un modelo de deployment progresivo por departamentos.',
   scores: { impact: 8, complexity: 7, risk: 5, priority: 8 },
   justification: 'El board identifica alto valor de negocio con riesgo regulatorio que requiere mitigación explícita. Security Specialist marca riesgo ALTO que condiciona toda la arquitectura hacia aislamiento y auditoría. AI Specialist confirma viabilidad técnica con Bedrock + RAG. El consenso es implementar con governance estricta: shadow mode obligatorio, guardrails de Bedrock, y logs inmutables. FinOps valida ROI positivo en 2 meses pese al overhead de seguridad. Delivery establece timeline conservador de 16 semanas por requisitos de compliance.',
+  recommendedOptionId: 'regulated-ai-assistant',
+  whyThisOption: 'Es la única opción que cumple requisitos regulatorios (PCI-DSS, SOX) mientras entrega valor de negocio significativo. La opción simple no cumple compliance; la enterprise es overkill para fase inicial.',
+  keyTradeoffs: ['Shadow mode obligatorio alarga el timeline pero es regulatoriamente necesario', 'Guardrails estrictos limitan la libertad del modelo pero protegen datos sensibles', 'Auditoría completa incrementa costes pero es requisito legal no-negociable'],
+  expectedBusinessImpact: 'Reducción del 50% en carga del equipo legal, respuestas en segundos vs. días, trazabilidad completa para auditorías regulatorias.',
+  mainRisk: 'Alucinaciones del modelo en temas regulatorios pueden generar respuestas incorrectas sobre compliance.',
+  nextDecisionRequired: 'Reunión con CISO para aprobar el scope de datos accesibles por el modelo y definir política de retención.',
 };
 
 const financialRoadmap: RoadmapPhase[] = [
@@ -236,6 +259,12 @@ const retailConsensus: ConsensusDecision = {
   recommendation: 'Ejecutar una migración por fases usando el patrón Strangler Fig: lift-and-shift inmediato a EC2 para eliminar riesgo on-premise, seguido de descomposición incremental en microservicios con ECS Fargate. Priorizar estabilidad y auto-scaling para Black Friday antes de features avanzadas de IA. Implementar CI/CD desde el día 1 para acelerar iteración.',
   scores: { impact: 9, complexity: 8, risk: 6, priority: 10 },
   justification: 'El board considera este proyecto de alta prioridad por el riesgo de negocio (caídas en Black Friday = pérdida directa de revenue). Cloud Architect y Delivery coinciden en Strangler Fig como approach de menor riesgo. Security marca deuda técnica significativa que la migración debe resolver. FinOps confirma 40% ahorro con auto-scaling. AI Specialist acepta que IA es fase posterior. El consenso prioriza: estabilidad → escalabilidad → optimización → features avanzadas.',
+  recommendedOptionId: 'strangler-microservices',
+  whyThisOption: 'Equilibra modernización real con riesgo controlado. Lift-and-shift no resuelve deuda técnica. Reescritura total es demasiado arriesgado con Black Friday a 6 meses. Strangler Fig migra servicio a servicio.',
+  keyTradeoffs: ['Lift-and-shift rápido vs. modernización real con microservicios', 'Fargate (compatibilidad Java) vs. Lambda (menor coste)', 'Migración primero vs. securización primero'],
+  expectedBusinessImpact: '99.9% disponibilidad (vs caídas actuales), 40% ahorro en costes anuales (€1.1M), deployments diarios sin downtime.',
+  mainRisk: 'Complejidad de desacoplar dependencias ocultas del monolito puede extender el timeline 30-50%.',
+  nextDecisionRequired: 'Decidir si Black Friday es hard deadline (requiere Lift-and-shift como fase 0) o si se puede aceptar disponibilidad parcial este año.',
 };
 
 const retailRoadmap: RoadmapPhase[] = [
@@ -272,9 +301,9 @@ const retailMessages: FeedMessage[] = [
 
 // ===== MOCK ENGINE =====
 const scenarioMap: Record<string, MockResults> = {
-  'logistics-automation': { agentReviews: logisticsReviews, consensus: logisticsConsensus, roadmap: logisticsRoadmap, summary: logisticsSummary, animationMessages: logisticsMessages },
-  'financial-genai': { agentReviews: financialReviews, consensus: financialConsensus, roadmap: financialRoadmap, summary: financialSummary, animationMessages: financialMessages },
-  'retail-modernization': { agentReviews: retailReviews, consensus: retailConsensus, roadmap: retailRoadmap, summary: retailSummary, animationMessages: retailMessages },
+  'logistics-automation': { agentReviews: logisticsReviews, consensus: logisticsConsensus, roadmap: logisticsRoadmap, summary: logisticsSummary, animationMessages: logisticsMessages, strategicAlternatives: logisticsAlternatives, decisionMatrix: logisticsMatrix, tradeoffs: logisticsTradeoffs, businessImpact: logisticsBusinessImpact, architectureDetails, wellArchitected: logisticsWellArchitected, futureProjection: logisticsFutureProjection, costValueMap: logisticsCostValueMap, warRoom: logisticsWarRoom },
+  'financial-genai': { agentReviews: financialReviews, consensus: financialConsensus, roadmap: financialRoadmap, summary: financialSummary, animationMessages: financialMessages, strategicAlternatives: financialAlternatives, decisionMatrix: financialMatrix, tradeoffs: financialTradeoffs, businessImpact: financialBusinessImpact, architectureDetails, wellArchitected: financialWellArchitected, futureProjection: financialFutureProjection, costValueMap: financialCostValueMap, warRoom: financialWarRoom },
+  'retail-modernization': { agentReviews: retailReviews, consensus: retailConsensus, roadmap: retailRoadmap, summary: retailSummary, animationMessages: retailMessages, strategicAlternatives: retailAlternatives, decisionMatrix: retailMatrix, tradeoffs: retailTradeoffs, businessImpact: retailBusinessImpact, architectureDetails, wellArchitected: retailWellArchitected, futureProjection: retailFutureProjection, costValueMap: retailCostValueMap, warRoom: retailWarRoom },
 };
 
 // Map challenge types to closest scenario

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Cloud, Brain, Cog, Shield, DollarSign, Rocket, ArrowRight, AlertTriangle, Flag, TrendingUp } from 'lucide-react';
+import { Cloud, Brain, Cog, Shield, DollarSign, Rocket, ArrowRight, AlertTriangle, Flag, TrendingUp, Scale, CheckCircle2 } from 'lucide-react';
 import { useNavigation } from '../contexts/NavigationContext';
 import { agents } from '../data/agentDefinitions';
 import type { AgentId, AgentReview } from '../types';
@@ -17,6 +17,7 @@ export function SpecialistReviewsScreen() {
   const { state, markComplete, goForward } = useNavigation();
   const [activeAgent, setActiveAgent] = useState<AgentId>('cloud-architect');
   const reviews = state.mockResults?.agentReviews ?? [];
+  const tradeoffs = state.mockResults?.tradeoffs ?? [];
 
   useEffect(() => {
     markComplete('specialist-reviews');
@@ -121,10 +122,59 @@ export function SpecialistReviewsScreen() {
             onClick={() => goForward()}
             className="inline-flex items-center gap-2 px-6 py-3 bg-cloud-blue hover:bg-cloud-blue-light text-white font-semibold rounded-xl transition-colors duration-200"
           >
-            Ver decisión del consenso
+            Ver recomendación ejecutiva
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
+
+        {/* Trade-offs Section */}
+        {tradeoffs.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="mt-10 pt-8 border-t border-bg-tertiary/30"
+          >
+            <h2 className="text-lg font-semibold text-text-primary mb-4 flex items-center gap-2">
+              <Scale className="w-5 h-5 text-warning-amber" /> Key Trade-offs Detected
+            </h2>
+            <p className="text-sm text-text-secondary mb-6">Los especialistas no siempre coinciden. Estas son las tensiones identificadas durante el análisis:</p>
+            <div className="space-y-4">
+              {tradeoffs.map((tradeoff) => {
+                const agent1 = agents.find(a => a.id === tradeoff.perspective1.agentId);
+                const agent2 = agents.find(a => a.id === tradeoff.perspective2.agentId);
+                return (
+                  <div key={tradeoff.id} className="bg-bg-secondary/40 border border-bg-tertiary/30 rounded-xl p-5">
+                    <h4 className="text-sm font-semibold text-text-primary mb-3">{tradeoff.title}</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                      <div className="bg-bg-primary/50 border border-bg-tertiary/20 rounded-lg p-3">
+                        <div className="flex items-center gap-1.5 mb-1.5">
+                          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: agent1?.color }} />
+                          <span className="text-[11px] font-bold" style={{ color: agent1?.color }}>{agent1?.name}</span>
+                        </div>
+                        <p className="text-xs text-text-secondary leading-relaxed">{tradeoff.perspective1.position}</p>
+                      </div>
+                      <div className="bg-bg-primary/50 border border-bg-tertiary/20 rounded-lg p-3">
+                        <div className="flex items-center gap-1.5 mb-1.5">
+                          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: agent2?.color }} />
+                          <span className="text-[11px] font-bold" style={{ color: agent2?.color }}>{agent2?.name}</span>
+                        </div>
+                        <p className="text-xs text-text-secondary leading-relaxed">{tradeoff.perspective2.position}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-2 bg-success-green/5 border border-success-green/20 rounded-lg p-3">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-success-green mt-0.5 shrink-0" />
+                      <div>
+                        <span className="text-[10px] font-semibold text-success-green uppercase">Resolución del Board</span>
+                        <p className="text-xs text-text-secondary mt-0.5">{tradeoff.resolution}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
       </div>
     </div>
   );
