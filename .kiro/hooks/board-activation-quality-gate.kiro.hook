@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "enabled": true,
+  "name": "Board Activation Quality Gate",
+  "description": "Reviews the Board Activation screen and validates that it is the visual centerpiece of Cloud Decision Board.\n\nChecks:\n- Multi-Agent Factory experience\n- Agent collaboration visibility\n- Information flow visualization\n- Challenge Packet journey\n- Consensus Core prominence\n- Communication feed activity\n- Demo impact\n- Hackathon readiness\n\nReturns pass/fail, top issues, simplification opportunities and demo recommendations.",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Act as:\n\n- AWS Principal Solutions Architect\n- Senior Product Designer\n- Senior Frontend Engineer\n- Hackathon Judge\n\nReview the Board Activation screen only.\n\nValidate:\n\n1. Visual Impact\n- Is this the most memorable screen in the product?\n- Does it create a strong demo moment?\n\n2. Multi-Agent Factory\n- Does it feel like an AI Operations Center?\n- Does it avoid looking like a simple grid of cards?\n\n3. Information Flow\n- Is the Challenge Packet visible?\n- Is information visibly moving between agents?\n- Is collaboration easy to understand?\n\n4. Agent Experience\n- Do agents feel like specialized workstations?\n- Are states clear?\n- Is activity visible?\n\n5. Consensus Core\n- Is it visually dominant?\n- Does it clearly represent decision generation?\n\n6. Communication Feed\n- Does it make the system feel alive?\n- Are messages meaningful?\n\n7. Demo Readiness\n- Can a user understand the flow in under 30 seconds?\n- Would a hackathon judge remember this screen?\n\nReturn only:\n\nPASS or FAIL\n\nScore:\n- Visual Impact /10\n- Clarity /10\n- Innovation /10\n- Demo Value /10\n\nTop 5 improvements.\n\nIf time is limited:\n- What should be simplified.\n- What should receive maximum polish.\n\nAlways prioritize:\nBoard Activation > Consensus > Landing > Everything Else."
+  }
+}

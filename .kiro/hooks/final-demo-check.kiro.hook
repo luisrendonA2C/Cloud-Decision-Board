@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "enabled": true,
+  "name": "Final Demo Check",
+  "description": "Runs a final hackathon demo review before presentation.",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Act as a Hackathon Judge, QA Engineer and Product Reviewer.\n\nRun a final demo review for Cloud Decision Board.\n\nCheck:\n- Landing loads correctly.\n- Scenario selection works.\n- Business Challenge flow is clear.\n- Board Activation runs smoothly.\n- Board Activation is the strongest visual moment.\n- Consensus Decision is clear.\n- AWS Architecture screen looks professional.\n- Roadmap is understandable.\n- Executive Summary is present.\n- Navigation has no dead ends.\n- There is no backend dependency.\n- There is no database dependency.\n- There is no chatbot.\n- The demo can be explained in under 3 minutes.\n- The app feels like an enterprise AWS-style product.\n\nReturn:\n1. Demo readiness score /10\n2. Critical issues\n3. Quick fixes\n4. Presentation risks\n5. Top 5 improvements before demo\n6. Final recommendation: GO / NO-GO"
+  }
+}
